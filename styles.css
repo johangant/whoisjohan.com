@@ -266,6 +266,48 @@ section {
   gap: 2.5rem;
 }
 
+.writing-note {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  border-left: 0.4rem solid var(--coral);
+  border-radius: 0.5rem;
+  background: var(--soft);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.writing-note .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.writing-note h2 {
+  max-width: none;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.writing-note-copy {
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.writing-note-copy p {
+  margin: 0;
+}
+
+.writing-note-copy a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--ocean);
+  font-weight: 700;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.25rem;
+}
+
+.writing-note-copy a:hover {
+  color: var(--ink);
+}
+
 .body-copy {
   color: var(--muted);
   font-size: 1.125rem;
@@ -440,6 +482,11 @@ footer {
 
   .about-grid {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .writing-note {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
   }
 
   .cards {
