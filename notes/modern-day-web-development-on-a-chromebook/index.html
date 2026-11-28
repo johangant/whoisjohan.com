@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Modern-day web development on a Chromebook · Johan Gant</title>
+    <meta
+      name="description"
+      content="TL;DR: web development is no longer a case of premium device + Linux or macOS."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f2933'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white'%3EJG%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head><body class="notes-page"><a class="skip-link" href="#main">Skip to main content</a><header class="hero"><nav class="site-nav" aria-label="Primary navigation">
+        <a href="/" class="brand" aria-label="Johan Gant home">Johan Gant</a>
+        <div class="nav-links">
+          <a href="/#about">About</a>
+          <a href="/notes/" aria-current="page">Writing</a>
+          <a href="/#work">Work</a>
+          <a href="/#clients">Clients</a>
+        </div>
+      </nav></header><main id="main" tabindex="-1" class="notes-main"><article class="note"><a class="back-link" href="/notes/">All notes</a><p class="eyebrow">Notes</p><h1>Modern-day web development on a Chromebook</h1><p class="note-meta">Originally published on <time datetime="2020-08-04">4 August 2020</time> · <a href="https://medium.com/@johan.gant/modern-day-web-development-on-a-chromebook-68a2e94562a4">Read on Medium</a></p><div class="note-body"><p>TL;DR: web development is no longer a case of premium device + Linux or macOS.</p>
+<p><strong>Background</strong></p>
+<p>Most web developers I know, or have known in the last 10 years, tend to kit themselves out with a high spec Macbook Pro or PC equivalent. The former is often seen as convenient/reliable but expensive, the latter a bit cheaper but requiring more willingness to get your hands dirty with Linux administration.</p>
+<p>I like machines with great build quality, keyboards and decent battery life. I’ve always liked the look and feel of devices such as Pixelbooks and I love the ethos of owning a device that actually improves over time, unlike a conventional experience where things slow down due to OS and software bloat. Over the years, I’ve usually ended up with a company or personal Macbook Pro, but I’ve worked with PCs and Linux too… often with a good degree of success in each case.</p>
+<p>Below is my original Friday night thread on trying out a new (for me) approach.</p>
+<p><a href="https://twitter.com/_johangant/status/1289299474586591232">Original Twitter thread</a></p>
+<p>Most of what I use and need can be summarised as:</p>
+<ul>
+<li>General productivity tools and tools: Office apps/G-Suite, email, cloud storage, chat client, backup solution, web browser for accessing project-related resources: time tracking software, JIRA/Favro/Trello etc.</li>
+<li>Development: docker, Lando, node.js, PHP, MySQL, Redis/memcache, mailhog, chromedriver. Nothing too controversial or surprising there but together they use quite a bit of system resources.</li>
+<li>Access to a myriad of online services and tools such as GitHub/Lab, Circle CI, Docker hub and others.</li>
+</ul>
+<p>So with the exception of native or docker based development tools, much of my MBP is yawning by being used as a general office device. My current edition is 2019 with a gargantuan 32GB of RAM, discrete graphics card, i9 intel processor. That’s a serious bit of hardware, albeit with a dreadful keyboard (!), and it’s no secret that docker + macOS does not equal stellar performance even on the most powerful of modern Mac machines. Specced new, with an Apple care support plan… that’s easily £3,000 accounted for… probably a good bit more but let’s stick with £3,000 as a nice round sum.</p>
+<p>It’s easy to say you should spend £3,000 on professional equipment and software for maximum build quality, high-quality software + updates and maximum convenience. In truth, it depends on what you’re comfortable managing and your wider technical ecosystem, and it’s fair to say there are other ways to cut the proverbial cake beyond a binary Linux or macOS approach.</p>
+<p>(There is Windows but, frankly, the developer experience outside of .NET technology is still so poor in comparison it’s barely worth mentioning and the Surface devices are priced as premium devices so that’s a worst of both worlds.)</p>
+<p>So my experiment was based on finding out: could I get stuff done in a credible fashion using some really off the wall or super portable hardware such as a Chromebook or even an iPad/tablet? The short answer is: YES, absolutely. See below for the gist of one way to do it:</p>
+<p><strong>First things first</strong>: if you expected to run all those chunky services on your native device, then you can stop right here.</p>
+<p>Demanding system services need higher spec devices + energy consumption, so without a revolutionary new approach or undiscovered physics that’s not going to be realistic. Instead, the premise here is to offload the heavy-duty computation and processing overheads to a flexible, external resource leaving your device free to handle lighter tasks and sip battery electrons like a fine wine rather than quaff it like grog at a beer festival.</p>
+<p>Equipment and services you’ll need:</p>
+<ul>
+<li>A device: ideally, low powered + considerably cheaper than a MBP. I used a Chromium OS VM to simulate this bit and save myself buying a Pixelbook Go or iPad + related peripherals.</li>
+<li>A Digital Ocean account.</li>
+<li>VNC client: I used <a href="https://chrome.google.com/webstore/detail/vnc%C2%AE-viewer-for-google-ch/iabmpiboiopbgfabjmgeedhcmjenhbla?hl=en">VNC Viewer</a></li>
+<li>SSH client: I used <a href="https://chrome.google.com/webstore/detail/secure-shell-app/pnhechapfaindjhompbnflcldabbghjo?hl=en">Secure Shell App for Chrome</a></li>
+</ul>
+<p>Install the last two on your device, you’ll need them later.</p>
+<p><strong>Set up a new Droplet on Digital Ocean</strong></p>
+<p>I’m not a heavy user of the service, but it looks to be priced competitively and it’s brimming with guides and cool stuff so I thought I’d start here. We’re going to add the following things to our Droplet:</p>
+<ul>
+<li>VNC server</li>
+<li>SSH server</li>
+<li>Desktop environment (for the pointing and the clicking)</li>
+<li>Browser</li>
+<li>Platform.sh CLI tool</li>
+<li>Docker daemon</li>
+<li>Some kind of IDE… let’s choose the one that’s handiest for Drupal 8 development: PHPStorm.</li>
+</ul>
+<p>Here’s a great tutorial I followed to get things started: <a href="https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04">https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-vnc-on-ubuntu-18-04</a></p>
+<p>It adds a lot of the key things you need plus a lightweight desktop environment in the form of Xfce. You could also pick any of the others… Kde, Gnome, Mate, Cinnamon, Budgie, i3…. whatever your preference might be.</p>
+<p>Crucially, it will set up a running VNC service that only permits connections from localhost. To access it, you’ll need to use SSH port forwarding to secure a channel to the box and run the service over that.</p>
+<p>I had to tweak my VNC config in <em>/etc/systemd/system/vncserver@.service</em> so that my resolution was a little bigger.</p>
+<p>Once you’re done, open the SSH connection and leave it running. Then open your VNC client and point it at localhost on the port you’re forwarding… enter your VNC password and you should now see a desktop environment like any other Linux desktop environment.</p>
+<p><img alt="Image 1 from Modern-day web development on a Chromebook" src="/assets/notes/modern-day-web-development-on-a-chromebook/image-01.webp" /></p>
+<p><img alt="Xfce desktop environment running over VNC (L) and Chromium OS running SSH and VNC Client (R)" src="/assets/notes/modern-day-web-development-on-a-chromebook/image-02.webp" /></p>
+<p><em>Xfce desktop environment running over VNC (L) and Chromium OS running SSH and VNC Client (R)</em></p>
+<p>The quality and speed will depend on your connection speed, but I found it good enough to work on and evaluate changes in a browser. You can, of course, always run a service like ngrok to tunnel between your native browser and the remotely hosted stack.</p>
+<p>I used a separate SSH session to install the things I wanted: docker etc. Then, because my project uses Lando (a docker abstraction layer), and I had added a CLI token to allow me to access my hosting service’s API, I could fetch any application assets and fire up a local instance in a couple of minutes… all working very much in the same way it does on my native MBP, but perhaps even running a little quicker owing to the Linux backend.</p>
+<p><img alt="Accessing a Drupal 8 project’s backend within the Droplet" src="/assets/notes/modern-day-web-development-on-a-chromebook/image-03.webp" /></p>
+<p><em>Accessing a Drupal 8 project’s backend within the Droplet</em></p>
+<p>You can also use SSH port forwarding to make life a little easier (but also a bit less secure) if you’re connecting to onward services from the Droplet itself.</p>
+<p><strong>The numbers</strong></p>
+<p>So here’s where things are indicative rather than absolute. Let’s take our £3,000 MBP with Apple care. We’ll assume it lasts 5 years before something breaks beyond viable repair or we want a new machine. That’s £600 a year.</p>
+<p>Our hybrid approach works out as:</p>
+<ul>
+<li>£849 for a Pixelbook Go with 16GB RAM, i5 processor (a current promotion; it’s £800 for the 8GB model).</li>
+<li>£420 a year for a Digital Ocean Droplet comprising of: £30 a month for a VM with 8GB RAM, 4 CPUs, 60 GB SSD. £5 a month for weekly backups. This service also gives us excellent monitoring, uptime, and options to scale up/down resources to match the kind of work we’re doing. We also have the option to create droplets per-client for better isolation of resources/data and reduce the amount of client data stored in a single place.</li>
+</ul>
+<p>So in terms of cash that’s £1269 for Y1, and what remains should stretch for over another 4 years.</p>
+<p>At a general level, we seem to be able to achieve a basic comparable return with this approach in comparison to a £3k / 5-year term with a conventional approach / single premium device. With a lesser client device (ex-corporate/refurbished Thinkpad + <a href="https://www.neverware.com/#intro">CloudReady OS</a>) and less grunt behind the Droplet — we might not need PHPStorm — you could get even more value for your spend.</p>
+<p>Some potential other nice things:</p>
+<ul>
+<li>Your local device is significantly less valuable than before: save on a little in insurance costs.</li>
+<li>It’ll be lighter, more portable to carry about and the battery will last longer.</li>
+<li>It’ll be quieter as all the intensive CPU activity happens on the Droplet.</li>
+<li>It’ll get better over time: Chrome OS continually updates and improves rather than the more conventional experience of OS + installed software bloat.</li>
+<li>It’s less centralised: debatable as a desirable quality, but by having more work stored online or in SaaS services we leave less on a single device/single point of failure.</li>
+</ul>
+<p>Three big drawbacks I considered:</p>
+<ul>
+<li>Reliance on internet connection. Yes, if you have no external access then you cannot access a remote resource. In reality, between tethering on 4G/5G networks and ubiquitous WiFi in most places you go, this is generally something of a non-issue for most people.</li>
+<li>Technical complexity. Again, this needs a decent working knowledge of Linux services and things like SSH… but it’s not hard to learn and you don’t need a superb level of detail to make this work.</li>
+<li>VNC quality. It’s never going to match refresh rates of a native browser, but it’s a perfectly acceptable experience. If you need native browser access… consider ngrok or creatively expose your development site so you can access it from your local device.</li>
+</ul>
+<p>Of course, this approach won’t be to everyone’s liking or needs, but what I’m driving at is that it is perfectly viable and proved to be an interesting subject to look into in more depth.</p>
+<p>I don’t think I can see everyone turning up to work, plugging in a smartphone or tablet into a dock, and working directly on a cloud platform just yet… but in principle, the technology and cost model is there to allow it.</p>
+<p>Will I try it myself in the near future? Yes, I think I would, at least for a few months.</p></div></article></main><footer>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-name">Johan Gant</p>
+          <p class="copyright">&copy; Johan Gant</p>
+        </div>
+        <div class="footer-links" aria-label="Social links">
+          <a href="https://github.com/johangant" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/johangant/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <p class="credit">
+          Original design credit: <a href="http://html5up.net">HTML5 UP</a>.
+        </p>
+      </div>
+    </footer></body></html>

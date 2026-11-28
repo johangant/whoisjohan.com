@@ -92,7 +92,7 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 1.25rem;
+  padding-block: 0.75rem;
 }
 
 .brand,
@@ -112,7 +112,8 @@ a:focus-visible {
 }
 
 .nav-links {
-  display: none;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
 
@@ -133,8 +134,7 @@ a:focus-visible {
   display: grid;
   align-items: center;
   gap: 3rem;
-  min-height: 76vh;
-  padding-block: 3rem 5rem;
+  padding-block: 1.5rem 3rem;
 }
 
 .eyebrow {
@@ -173,7 +173,7 @@ h3 {
 
 h1 {
   max-width: 13ch;
-  color: var(--paper);
+  color: var(--ink);
   font-size: clamp(3rem, 10vw, 5rem);
   font-weight: 300;
 }
@@ -189,6 +189,8 @@ h3 {
   color: var(--ink);
   font-size: 1.5rem;
 }
+
+.hero h1 { color: var(--paper); }
 
 .hero-copy {
   max-width: 38rem;
@@ -477,7 +479,7 @@ footer {
 @media (min-width: 48rem) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
-    padding-top: 4rem;
+    padding-top: 2rem;
   }
 
   .about-grid {
@@ -533,3 +535,32 @@ footer {
     transform: none;
   }
 }
+
+/* Notes share the homepage navigation, palette and typography. */
+.nav-links a[aria-current="page"] { background: rgb(255 255 255 / 0.14); color: white; }
+.notes-main { width: min(100% - 2rem, 48rem); margin-inline: auto; padding-block: 3rem 5rem; }
+.notes-intro { margin-bottom: 3rem; }
+.notes-intro h1, .note h1 { max-width: none; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.notes-intro > p:last-child, .note-summary p, .note-body { font-size: 1.125rem; line-height: 1.75; }
+.note-summary { padding-block: 2rem; border-top: 1px solid var(--line); }
+.note-summary h2 { font-size: 2rem; max-width: none; }
+.note-summary a, .note-body a, .back-link { color: var(--ocean); text-underline-offset: 0.2em; }
+.back-link { display: inline-block; margin-bottom: 2rem; }
+.note-body { margin-top: 2rem; }
+.note-body h2 { margin-top: 2.5rem; max-width: none; font-size: 1.75rem; }
+.note-body h3 { margin-top: 2rem; }
+.note-body pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); background: var(--paper); font-size: 0.875rem; line-height: 1.5; }
+.note-body img { margin: 2rem auto; height: auto; }
+@media (max-width: 39.99rem) {
+  .site-nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 0.5rem 0.65rem; }
+  .hero-grid { gap: 2rem; }
+  .portrait-frame { width: min(100%, 20rem); }
+}
+
+.notes-page { background: var(--paper); }
+.note-meta { color: var(--muted); font-size: 1rem; margin-top: 1.25rem; }
+.note-meta a { color: var(--ocean); text-underline-offset: 0.2em; }
+.note-summary time { color: var(--muted); }
+.note-body img { border-radius: 0.35rem; }

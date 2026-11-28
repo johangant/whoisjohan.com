@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" role="img" aria-labelledby="title desc">
+<title id="title">From household sensors to a Kindle screen</title>
+<desc id="desc">Home Assistant sends JSON to a Python renderer in Docker. The Kindle downloads four 600 by 800 pixel images.</desc>
+<rect width="720" height="380" rx="16" fill="#1f2933"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#fff">
+<text x="360" y="42" font-size="18" fill="#7ec9b0">A SECOND LIFE FOR AN OLD KINDLE</text>
+<rect x="40" y="76" width="640" height="68" rx="8" fill="#0f7082"/>
+<text x="360" y="104" font-size="22">Home Assistant</text><text x="360" y="129" font-size="16">Weather · solar · heating · energy</text>
+<text x="360" y="174" font-size="16">JSON snapshots ↓</text>
+<rect x="40" y="190" width="640" height="64" rx="8" fill="#0f7082"/>
+<text x="360" y="218" font-size="22">Python + Pillow in Docker</text><text x="360" y="242" font-size="16">Data becomes four 600 × 800 images</text>
+<text x="360" y="284" font-size="16">PNG downloads ↓</text>
+<text x="360" y="320" font-size="24">Kindle 4 + KOReader</text><text x="360" y="348" font-size="16">A quiet screen. Real page buttons.</text>
+</g></svg>
