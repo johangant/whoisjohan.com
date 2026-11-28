@@ -105,6 +105,31 @@ site for publication. The builder does not remove stale pages: when deleting or
 renaming a note, also remove its old `notes/<slug>/` directory and update any
 metadata and links that refer to it, then rebuild.
 
+## Publish with GitHub Pages
+
+`.github/workflows/pages.yml` builds the site on pull requests targeting `main`.
+Pushes to `main` also deploy the built site to GitHub Pages. The workflow can be
+run manually from the Actions tab; only runs on `main` deploy.
+
+To enable deployment once the workflow is on GitHub:
+
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Keep **Custom domain** set to `whoisjohan.com` and enable **Enforce HTTPS**
+   when available. Custom workflows use the Pages setting for the domain;
+   the checked-in `CNAME` is retained for the existing hosting setup.
+4. Run **Build and deploy GitHub Pages** from the Actions tab on `main`, or
+   publish the next change to `main`. Check that both jobs succeed.
+
+The workflow installs `requirements.txt`, rebuilds the notes and homepage writing
+feature, and stages only the homepage, stylesheet, assets and current note pages.
+Markdown sources, scripts and documentation are excluded from the published
+artifact. Pull requests validate the build without deploying a preview.
+
+Generated HTML remains checked in for local previews. Deployment rebuilds it
+from source and does not commit generated changes back to the repository.
+Root-relative links assume the custom domain serves the site at `/`.
+
 ## Troubleshooting
 
 - **`ModuleNotFoundError: No module named 'markdown'`:** activate the virtual
