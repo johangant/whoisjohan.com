@@ -4,22 +4,122 @@ A static HTML/CSS site, with Markdown source for the Notes section. Generated
 `notes/**/index.html` files are checked in, so the existing static hosting can
 serve them without a server or deployment changes.
 
-## Build notes
+## Get started
 
-With Python 3.10+ and the dependencies from `requirements.txt` installed:
+Run commands from the repository root (the directory containing this README).
+You need Python 3.10 or newer. There is no Node.js toolchain or application server.
+
+### Preview the existing site
+
+The generated pages are already included, so you can preview the site without
+installing dependencies or building anything:
 
 ```sh
-python3 scripts/build_notes.py
-python3 -m http.server 8000
+python3 -m http.server --bind 127.0.0.1 8000
 ```
 
-Visit `/notes/`. Edit `content/notes/*.md` and rebuild. Start each note with one
-`# Title`; its filename becomes the URL. The first paragraph becomes its summary.
-Markdown supports fenced code and tables. Use `/assets/notes/<slug>/...` image
-paths. The homepage supplies the shared page head, navigation and footer.
-Remove a deleted note's generated directory as well as its Markdown source.
+Open [the homepage](http://localhost:8000/) or [the Writing archive](http://localhost:8000/notes/).
+Keep the server running while browsing; press `Ctrl+C` to stop it. Refresh the
+browser after edits. Serve the repository root rather than opening HTML files
+directly, so root-relative links and images work.
+
+### Set up the notes builder
+
+To create or change notes, first create a virtual environment and install the
+pinned dependency:
+
+```sh
+python3 -m venv /tmp/whoisjohan-venv
+source /tmp/whoisjohan-venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/build_notes.py
+```
+
+The environment lives outside the repository to keep local dependencies out of
+version control. Activate it again in each new terminal where you build notes.
+If `/tmp` has been cleared, repeat the setup. Run `deactivate` when finished.
+
+The build writes `notes/index.html`, each note's `notes/<slug>/index.html`, and
+the homepage's “What I’m writing” feature. It does not start the preview server;
+use the preview command above after building, or in a second terminal.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Homepage and shared page head, navigation and footer used by the notes builder. |
+| `styles.css` | Shared styles for the homepage and notes. |
+| `content/notes/*.md` | Editable Markdown source for notes. |
+| `content/notes/metadata.json` | Optional dates, source URLs, categories and summaries, keyed by note filename without `.md`. |
+| `assets/` | Images and other static assets; note images live in `assets/notes/<slug>/`. |
+| `notes/` | Generated archive and note pages, checked in for static hosting. |
+| `scripts/build_notes.py` | Builds the notes and refreshes the homepage writing feature. |
+| `scripts/import_obsidian.py` | Exports one selected Obsidian note and its images. |
+| `requirements.txt` | Pinned Python dependency for the notes builder. |
+| `CNAME` | Custom domain configuration for static hosting. |
+
+## Edit the site and write notes
+
+Edit homepage content in `index.html` and shared styling in `styles.css`. Rebuild
+notes after changing the homepage's shared head, navigation or footer so the
+note pages receive those changes too. The build replaces the homepage's
+“What I’m writing” feature, so edit the featured note's title or summary at source.
+
+To add a note:
+
+1. Create `content/notes/my-note.md`. Use a lowercase, hyphen-separated filename;
+   it becomes the URL `/notes/my-note/`.
+2. Start with one `# Title`, followed by a blank line and an introductory
+   paragraph. The first prose paragraph becomes the summary unless metadata
+   supplies one.
+3. Put images in `assets/notes/my-note/` and reference them with root-relative
+   paths, such as `![Description](/assets/notes/my-note/photo.webp)`.
+4. Run `python scripts/build_notes.py` with the virtual environment active.
+5. Preview the homepage, `/notes/` and `/notes/my-note/`. Check the title, summary,
+   links and images, then review `git diff` for the source and generated changes.
+
+For example:
+
+```markdown
+# My note
+
+A short introduction that also serves as the archive summary.
+
+## What I learned
+
+The rest of the note goes here.
+```
+
+Markdown supports fenced code blocks, tables and inline HTML. Content is trusted,
+reviewed author content. Resolve Obsidian wiki links before building and use
+root-relative paths for local Markdown images.
+
+Dated posts appear newest first, after undated notes. The first post in the
+archive supplies the homepage writing feature. Metadata dates use `YYYY-MM-DD`;
+see the existing entries in `content/notes/metadata.json` for examples. The
+`source` field is intended for the original Medium URL and is rendered as a
+“Read on Medium” link.
+
+Keep generated HTML changes alongside the source changes when preparing the
+site for publication. The builder does not remove stale pages: when deleting or
+renaming a note, also remove its old `notes/<slug>/` directory and update any
+metadata and links that refer to it, then rebuild.
+
+## Troubleshooting
+
+- **`ModuleNotFoundError: No module named 'markdown'`:** activate the virtual
+  environment and run `python -m pip install -r requirements.txt`.
+- **Port 8000 is already in use:** choose another port, such as
+  `python3 -m http.server --bind 127.0.0.1 8001`, and open `http://localhost:8001/`.
+- **Changes are missing:** rebuild after editing Markdown or shared homepage
+  markup, then refresh the browser. CSS changes only need a browser refresh.
+- **The builder rejects a note:** check for a leading `# Title`, unresolved
+  `[[wiki links]]`, and local image paths that do not start with `/`.
 
 ## Export a selected Obsidian page
+
+With the virtual environment active, run these commands from the repository root.
+Use a note path relative to the vault and a new lowercase, hyphen-separated slug.
 
 ```sh
 python3 scripts/import_obsidian.py /path/to/vault 'Work/My note.md' my-note
